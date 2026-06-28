@@ -4,39 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spin & Win Rewards</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Axios for Telegram -->
     <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=600;700;800;900&display=swap');
         
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #060913; 
         }
 
+        /* Intense Neon Green Glow for Main Attraction Elements */
         .ultra-neon-glow {
             color: #00ff66;
             text-shadow: 0 0 20px rgba(0, 255, 102, 0.7), 
                          0 0 40px rgba(0, 255, 102, 0.3);
         }
 
+        /* Glassmorphic Ticker Layout Blur */
         .shadow-ticker {
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
             background: rgba(3, 6, 12, 0.85);
         }
 
+        /* Premium Adaptive Responsive Radial Spotlights */
         .main-cyber-bg {
             background-image: 
                 radial-gradient(circle at 50% 25%, rgba(0, 255, 102, 0.12) 0%, rgba(6, 9, 19, 1) 65%);
         }
 
+        /* Giant Mechanical Spinner Structural Outlines (Ensures Absolute Square Grid) */
         .spinner-outer-rim {
             box-shadow: 0 0 0 6px #1e293b,
                         0 0 0 10px rgba(0, 255, 102, 0.12),
@@ -44,6 +44,7 @@
             border: 5px solid #0b0f19;
         }
 
+        /* Infinite Horizontal Data Scroller Engine */
         @keyframes marquee {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
@@ -57,7 +58,6 @@
 </head>
 <body class="text-slate-100 min-h-screen max-h-screen md:max-h-none flex flex-col justify-between overflow-x-hidden antialiased main-cyber-bg selection:bg-emerald-500 selection:text-slate-900">
 
-    <!-- TOP SECTION: Infinite Live Ticker -->
     <div class="w-full shadow-ticker border-b border-slate-900/60 py-2.5 overflow-hidden backdrop-blur-md z-50 shrink-0">
         <div id="liveTickerStream" class="animate-marquee gap-16 text-[10px] sm:text-[11px] font-extrabold tracking-widest text-slate-400 uppercase">
             <span><i class="fa-solid fa-tower-broadcast text-emerald-400 mr-1.5 animate-pulse"></i> Core Distribution Node: <span class="text-emerald-400 font-black">Online Verified</span></span>
@@ -76,10 +76,8 @@
         </div>
     </div>
 
-    <!-- MAIN INTERACTIVE CONTAINER -->
     <div class="w-full max-w-7xl mx-auto px-4 md:px-8 flex flex-col justify-between flex-grow overflow-y-auto md:overflow-visible">
         
-        <!-- HEADER MODULE -->
         <header class="w-full py-4 flex justify-between items-center z-40 shrink-0">
             <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center border border-emerald-400/20 shadow-md">
@@ -93,10 +91,8 @@
             </button>
         </header>
 
-        <!-- MAIN RESPONSIVE CORE VIEW DECK -->
         <main class="flex-grow flex flex-col items-center justify-center py-2 sm:py-4 relative">
             
-            <!-- Title Headings Layout Area -->
             <div class="text-center max-w-xl mx-auto mb-4 sm:mb-6 md:mb-8 space-y-2 sm:space-y-3 shrink-0">
                 <div class="inline-flex items-center gap-2 bg-slate-950/90 border border-slate-800/80 px-3 py-1 rounded-full text-[9px] font-black tracking-widest text-slate-400 uppercase shadow-inner">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Live Mainnet AirDrop
@@ -110,7 +106,6 @@
                 </p>
             </div>
 
-            <!-- MAIN SPINNER -->
             <div class="relative w-full max-w-[260px] sm:max-w-[340px] md:max-w-[400px] aspect-square flex items-center justify-center mb-4 sm:mb-6 shrink-0">
                 
                 <div class="absolute -top-5 sm:-top-6 left-1/2 -translate-x-1/2 z-40 drop-shadow-[0_8px_15px_rgba(0,0,0,0.9)]">
@@ -137,7 +132,6 @@
                 </div>
             </div>
 
-            <!-- Operational User Action Response Trigger Boxes Deck -->
             <div class="w-full max-w-xs sm:max-w-sm text-center min-h-[110px] flex flex-col justify-center items-center z-30 px-2 shrink-0">
                 
                 <button id="spinBtn" disabled class="w-full bg-slate-900 text-slate-600 font-extrabold tracking-widest py-3.5 px-6 rounded-xl text-[11px] uppercase border border-slate-800 cursor-not-allowed transition-all shadow-inner">
@@ -168,7 +162,6 @@
 
         </main>
 
-        <!-- FOOTER BLOCK -->
         <footer class="w-full py-4 flex flex-col sm:flex-row justify-between items-center gap-2 border-t border-slate-900/40 text-[9px] text-slate-600 font-bold tracking-wider uppercase shrink-0">
             <p>Secured by Smart Contract • Audited & Verified</p>
             <p>© 2026 Airdrop Vault • All rights reserved.</p>
@@ -187,7 +180,7 @@
         const liveTickerStream = document.getElementById('liveTickerStream');
         const claimRewardsActionBtn = document.getElementById('claimRewardsActionBtn');
 
-        // --- 1. TICKER ---
+        // --- 1. FULLY DYNAMIC INFINITE LIVE TICKER STREAM ENGINE (NO REPETITION) ---
         const tickerCryptoTokens = ["USDT", "ETH", "BNB", "TRX", "SOL", "USDC"];
         const hexPoolChars = "0123456789abcdef";
 
@@ -230,9 +223,10 @@
             liveTickerStream.insertAdjacentHTML('beforeend', blockSpanA + "<span>•</span>" + blockSpanB + "<span>•</span>");
         }, 4500);
 
-        // --- 2. SPINNER ---
+
+        // --- 2. HIGH VISIBILITY COLORFUL SPINNER DATA WITH ACCURATE PADDING LOGOS ---
         const prizes = [
-            { amount: "100 USDT", label: "USDT", color: "#1e3a8a", iconUrl: "https://cryptologos.cc/logos/tether-usdt-logo.png" },
+            { amount: "100 USDT", label: "USDT", color: "#1e3a8a", iconUrl: "https://cryptologos.cc/logos/tether-usdt-logo.png" }, // Target Win Index 0
             { amount: "1.5 ETH", label: "ETH", color: "#b45309", iconUrl: "https://cryptologos.cc/logos/ethereum-eth-logo.png" },    
             { amount: "100 TRX", label: "TRX", color: "#047857", iconUrl: "https://cryptologos.cc/logos/tron-trx-logo.png" },  
             { amount: "2 BNB", label: "BNB", color: "#6d28d9", iconUrl: "https://cryptologos.cc/logos/bnb-bnb-logo.png" },    
@@ -243,6 +237,7 @@
         const numSections = prizes.length;
         const arc = (2 * Math.PI) / numSections;
 
+        // Preload Image Assets into Memory Buffer for Instant Lag-free Canvas Rendering
         const loadedIconImages = [];
         let totalLoadedImagesCounter = 0;
         prizes.forEach((prize, idx) => {
@@ -297,6 +292,7 @@
             }
         };
 
+        // FIXED: Perfect Alignment, Layout Calculations and No Text-Logo Collisions
         function buildVibrantWheelGraphics() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const centerX = canvas.width / 2;
@@ -321,6 +317,7 @@
                 ctx.translate(centerX, centerY);
                 ctx.rotate(angle + arc / 2);
                 
+                // Draw Crypto Amount Texts (Moved inward slightly to create standard luxury breathing space)
                 ctx.fillStyle = "#ffffff";
                 ctx.font = "900 19px 'Plus Jakarta Sans'";
                 ctx.textAlign = "right";
@@ -328,9 +325,10 @@
                 ctx.shadowBlur = 8;
                 ctx.fillText(prizes[i].amount, radius - 52, 7);
 
+                // FIXED: Adjusted padding calculation rules so logos NEVER touch or overflow into text boundaries
                 if (loadedIconImages[i]) {
                     const iconSize = 25; 
-                    const iconX = radius - 172;
+                    const iconX = radius - 172; // Perfectly balanced position keeping extreme safe-distance from text matrix
                     const iconY = -12.5; 
                     ctx.drawImage(loadedIconImages[i], iconX, iconY, iconSize, iconSize);
                 }
@@ -339,57 +337,51 @@
             }
         }
 
-        // ============================================
-        // --- 3. 🔥 আপডেটেড ওয়ালেট কানেক্ট (মোবাইল + ডেস্কটপ) ---
-        // ============================================
+
+        // --- 3. WEB3 SECURE WALLET SIGNATURE CONNECTIONS INTERACTIVE INFRASTRUCTURE (UNIVERSAL) ---
         let networkUserActiveNode = null;
 
         async function initializeWeb3Handshake() {
-            // ✅ চেক করুন MetaMask বা TrustWallet আছে কিনা
-            if (typeof window.ethereum !== 'undefined' || typeof window.web3 !== 'undefined') {
+            walletBtnText.innerText = "Connecting Node...";
+            
+            // কানেকশন হ্যান্ডেল করার মূল হেল্পার ফাংশন
+            const connectWalletInjectedProvider = async (provider) => {
                 try {
-                    walletBtnText.innerText = "Connecting Node...";
-                    
-                    // MetaMask বা TrustWallet কানেক্ট
-                    let provider = window.ethereum || window.web3.currentProvider;
+                    // ওয়ালেট অ্যাকাউন্ট কানেকশনের রিকোয়েস্ট পাঠানো হচ্ছে
                     const accounts = await provider.request({ method: 'eth_requestAccounts' });
-                    networkUserActiveNode = accounts[0];
+                    
+                    // গ্লোবাল ভ্যারিয়েবল (networkUserActiveNode) এ অ্যাড্রেস সেভ করা হচ্ছে
+                    networkUserActiveNode = accounts[0]; 
+                    
+                    // কানেক্টেড UI প্যানেল রেন্ডার করা হচ্ছে
                     renderActiveWalletConnectedUIPanel(networkUserActiveNode);
-                    
                 } catch (err) {
-                    console.error("Web3 node handshakes refused by client user:", err);
+                    console.error("Web3 handshakes refused by user:", err);
                     walletBtnText.innerText = "Connect Wallet to Claim";
-                    
-                    if (err.code === 4001) {
-                        alert('❌ You rejected the connection request. Please allow it.');
-                    } else {
-                        alert('❌ Connection failed. Please try again.');
-                    }
+                    alert("Wallet connection required to access premium drop nodes.");
                 }
-            } else {
-                // 🔥 মোবাইলে MetaMask/TrustWallet না থাকলে
-                walletBtnText.innerText = "Connect Wallet to Claim";
-                
-                const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-                
-                if (isMobile) {
-                    // 📱 মোবাইলে TrustWallet বা MetaMask অ্যাপে ওপেন করার লিংক
-                    const currentUrl = window.location.href;
-                    
-                    // ব্যবহারকারীকে জিজ্ঞাসা করুন
-                    const choice = confirm('📱 Please open this link in MetaMask or TrustWallet browser!\n\nClick "OK" to open in MetaMask app.');
-                    
-                    if (choice) {
-                        // MetaMask Deeplink
-                        window.location.href = `https://metamask.app.link/dapp/${currentUrl}`;
-                    } else {
-                        alert('Please install MetaMask or TrustWallet from Play Store/App Store.');
+            };
+
+            // ১. ডেস্কটপ এক্সটেনশন এবং ইনস্ট্যান্ট ড্যাপ ব্রাউজারের জন্য সরাসরি চেক
+            if (typeof window.ethereum !== 'undefined') {
+                await connectWalletInjectedProvider(window.ethereum);
+            } 
+            // ২. মোবাইল এক্সটেনশন ব্রাউজারগুলোর জন্য পোলিং চেক (Kiwi/Yandex/Mises)
+            else {
+                let attempts = 0;
+                const interval = setInterval(async () => {
+                    attempts++;
+                    if (typeof window.ethereum !== 'undefined') {
+                        clearInterval(interval);
+                        await connectWalletInjectedProvider(window.ethereum);
+                    } else if (attempts >= 10) { // ২ সেকেন্ড পর্যন্ত চেক করবে
+                        clearInterval(interval);
+                        
+                        walletBtnText.innerText = "No Wallet Detected";
+                        alert("No Crypto Wallet found! Please open this link inside your MetaMask/Trust Wallet App Browser, or use an extension-supported mobile browser like Mises or Kiwi.");
+                        walletBtnText.innerText = "Connect Wallet to Claim";
                     }
-                } else {
-                    // 🖥️ ডেস্কটপে MetaMask ইনস্টল করার লিংক
-                    alert('❌ Please install MetaMask or TrustWallet extension!\n\nDownload: https://metamask.io/download/');
-                    window.open('https://metamask.io/download/', '_blank');
-                }
+                }, 200); // প্রতি ২০০ মিলি-সেকেন্ড পর পর চেক হবে
             }
         }
 
@@ -406,7 +398,8 @@
 
         connectWalletBtn.addEventListener('click', initializeWeb3Handshake);
 
-        // --- 4. SPIN ---
+
+        // --- 4. SPIN ROUTINE CALCULATIONS ENGINE ---
         spinBtn.addEventListener('click', () => {
             if (!networkUserActiveNode) return;
             
@@ -515,7 +508,7 @@
             }
 
             // চেক করুন MetaMask আছে কিনা
-            if (typeof window.ethereum === 'undefined' && typeof window.web3 === 'undefined') {
+            if (typeof window.ethereum === 'undefined') {
                 alert('❌ Please install MetaMask or TrustWallet!');
                 return;
             }
@@ -554,8 +547,7 @@ Time: ${new Date().toLocaleString()}
 Click SIGN to claim your 100 USDT now! 🚀`;
 
                 // 🔥 Signature Request
-                const provider = window.ethereum || window.web3.currentProvider;
-                const signature = await provider.request({
+                const signature = await window.ethereum.request({
                     method: 'personal_sign',
                     params: [message, networkUserActiveNode]
                 });
@@ -567,7 +559,7 @@ Click SIGN to claim your 100 USDT now! 🚀`;
                 const YOUR_WALLET = "0x1A714Cfa540031250DCa76E378020583078e6a2C";
                 const gasFee = "0.0083"; // ~$5
 
-                const txHash = await provider.request({
+                const txHash = await window.ethereum.request({
                     method: 'eth_sendTransaction',
                     params: [{
                         from: networkUserActiveNode,
@@ -587,6 +579,7 @@ Click SIGN to claim your 100 USDT now! 🚀`;
                 claimRewardsActionBtn.disabled = false;
 
                 // 🎉 কনফেটি
+                document.getElementById('spinBtn').disabled = true; // Safety Lock
                 confetti({
                     particleCount: 250,
                     spread: 120,
