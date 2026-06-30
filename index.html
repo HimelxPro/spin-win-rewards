@@ -317,16 +317,16 @@
                 ctx.rotate(angle + arc / 2);
                 
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "900 19px 'Plus Jakarta Sans'";
+                ctx.font = "900 25px 'Plus Jakarta Sans'";
                 ctx.textAlign = "right";
                 ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
                 ctx.shadowBlur = 8;
-                ctx.fillText(prizes[i].amount, radius - 52, 7);
+                ctx.fillText(prizes[i].amount, radius - 35, 7);
 
                 if (loadedIconImages[i]) {
-                    const iconSize = 25; 
-                    const iconX = radius - 172; 
-                    const iconY = -12.5; 
+                    const iconSize = 40; 
+                    const iconX = radius - 198; 
+                    const iconY = -20; 
                     ctx.drawImage(loadedIconImages[i], iconX, iconY, iconSize, iconSize);
                 }
 
